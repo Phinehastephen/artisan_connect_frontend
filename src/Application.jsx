@@ -82,7 +82,7 @@ function WorkspacePlaceholder({ title }) {
       <p className="eyebrow">WORKSPACE</p>
       <h1 id="workspace-placeholder-title">{title}</h1>
       <p className="page-intro">Your {title.toLowerCase()} screens will be built in the next phase.</p>
-      <Link className="btn btn-outline-dark mt-3" to="/">
+      <Link className="btn btn-outline-dark mt-3" to="/workspaces">
         <i aria-hidden="true" className="bi bi-arrow-left me-2" />
         All workspaces
       </Link>
@@ -110,7 +110,7 @@ function AppLayout() {
           <NavLink
             className={({ isActive }) => `topbar-link${isActive ? ' active' : ''}`}
             end
-            to="/"
+            to="/workspaces"
           >
             Workspaces
           </NavLink>
@@ -147,7 +147,8 @@ function AppLayout() {
 
       <main id="main-content">
         <Routes>
-          <Route element={<WorkspacePicker />} path="/" />
+          <Route element={<LoginPage />} path="/" />
+          <Route element={<WorkspacePicker />} path="/workspaces" />
           <Route element={<LoginPage />} path="/login" />
           <Route element={<RegisterPage />} path="/register" />
           <Route element={<PasswordResetPage />} path="/password-reset" />
